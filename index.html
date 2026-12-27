@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a3265c">
+  <title>Pendaftaran Mandiri Pasien | Klinik Medika</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #38232d;
+      --muted: #85717a;
+      --teal: #a3265c;
+      --teal-dark: #701c3d;
+      --mint: #fbeaf1;
+      --line: #ead8e0;
+      --surface: #fff;
+      --background: #fff7fa;
+      --danger: #b42318;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 0%, #f8dce8 0, transparent 34rem),
+        var(--background);
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(6vw, 24px);
+      background: rgba(255, 255, 255, .88);
+      border-bottom: 1px solid rgba(234, 216, 224, .8);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, #e879a8, #701c3d);
+      border-radius: 14px;
+      font-size: 25px;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .brand-name { font-weight: 750; letter-spacing: -.03em; }
+    .brand-caption { margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .secure-note { color: var(--muted); font-size: 13px; }
+
+    main { width: min(100% - 40px, 760px); margin: 48px auto 72px; }
+    .intro { margin-bottom: 26px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 7px; height: 7px; content: ""; background: #d34f83; border-radius: 50%; }
+    h1 { margin: 0; font-size: clamp(27px, 5vw, 38px); letter-spacing: -.045em; line-height: 1.15; }
+    .intro p { max-width: 590px; margin: 12px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+    .form-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 16px 50px rgba(112, 28, 61, .08);
+    }
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 28px;
+      background: linear-gradient(110deg, #fff5f8, #f9e7ef);
+      border-bottom: 1px solid var(--line);
+    }
+    .step {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: var(--teal);
+      background: var(--mint);
+      border-radius: 11px;
+      font-weight: 750;
+    }
+    .card-heading strong { font-size: 15px; }
+    .card-heading span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+
+    form { padding: 28px; }
+    .section-title {
+      margin: 0 0 18px;
+      color: #71354d;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 16px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 650; }
+    .required { color: var(--teal); }
+    input, select {
+      width: 100%;
+      height: 46px;
+      padding: 0 13px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #dfcbd4;
+      border-radius: 10px;
+      outline: none;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input::placeholder { color: #b09da5; }
+    input:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(163, 38, 92, .12); }
+    input:disabled { color: var(--teal-dark); background: #fcf1f5; font-weight: 650; }
+    .field-hint { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+    .divider { margin: 26px 0 22px; border: 0; border-top: 1px solid var(--line); }
+    .address-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .choice-option { position: relative; }
+    .choice-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .choice-option label {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 10px 13px;
+      background: white;
+      border: 1px solid #dfcbd4;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: border-color .15s, background .15s, box-shadow .15s;
+    }
+    .choice-option label::before {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      content: "";
+      border: 1.5px solid #c2aab5;
+      border-radius: 50%;
+    }
+    .choice-option input:checked + label { background: #fff1f6; border-color: var(--teal); }
+    .choice-option input:checked + label::before { border: 5px solid var(--teal); }
+    .choice-option input:focus-visible + label { outline: 3px solid rgba(163, 38, 92, .2); }
+    .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 30px; }
+    .privacy-note { max-width: 310px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    button {
+      min-height: 48px;
+      padding: 0 22px;
+      color: #fff;
+      background: linear-gradient(110deg, #e879a8 0%, #a3265c 52%, #701c3d 100%);
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 7px 18px rgba(112, 28, 61, .2);
+      transition: filter .15s, transform .15s;
+    }
+    button:hover { filter: brightness(.94); transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid rgba(163, 38, 92, .3); outline-offset: 3px; }
+    .form-message { display: none; margin: 20px 0 0; padding: 13px 15px; color: #17634e; background: #edf8f2; border: 1px solid #c9e9d9; border-radius: 10px; font-size: 13px; line-height: 1.5; }
+    .form-message.visible { display: block; }
+    .form-message.error { color: var(--danger); background: #fff4f2; border-color: #f4d0ca; }
+    footer { margin-top: 20px; color: var(--muted); text-align: center; font-size: 12px; }
+
+    @media (max-width: 600px) {
+      .topbar { height: 68px; padding: 0 20px; }
+      .secure-note { display: none; }
+      main { width: min(100% - 28px, 760px); margin: 32px auto 48px; }
+      .card-heading, form { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; gap: 16px; }
+      .field.full { grid-column: auto; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .privacy-note { max-width: none; }
+      button { width: 100%; }
+    }
+    @media (max-width: 380px) {
+      .address-grid, .choice-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="Klinik Medika">
+      <div class="brand-mark" aria-hidden="true">+</div>
+      <div>
+        <div class="brand-name">Klinik Medika</div>
+        <div class="brand-caption">Pelayanan kesehatan keluarga</div>
+      </div>
+    </div>
+    <div class="secure-note">Pendaftaran pasien baru</div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Layanan pasien</div>
+      <h1 id="page-title">Pendaftaran Mandiri Pasien</h1>
+      <p>Lengkapi data diri Anda untuk memulai pendaftaran kunjungan di Klinik Medika. Pastikan informasi yang dimasukkan sudah benar.</p>
+    </section>
+
+    <section class="form-card" aria-label="Formulir pendaftaran pasien">
+      <div class="card-heading">
+        <div class="step" aria-hidden="true">01</div>
+        <div><strong>Data pasien</strong><span>Kolom bertanda <span class="required">*</span> wajib diisi</span></div>
+      </div>
+
+      <form id="registration-form">
+        <h2 class="section-title">Identitas pasien</h2>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="patient-name">Nama lengkap <span class="required">*</span></label>
+            <input id="patient-name" name="nama" type="text" placeholder="Masukkan nama sesuai identitas" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="birth-date">Tanggal lahir <span class="required">*</span></label>
+            <input id="birth-date" name="tanggal_lahir" type="date" autocomplete="bday" required>
+          </div>
+          <div class="field">
+            <label for="age">Usia</label>
+            <input id="age" name="usia" type="text" placeholder="Terisi otomatis" disabled aria-describedby="age-hint">
+            <p class="field-hint" id="age-hint">Dihitung otomatis berdasarkan tanggal lahir</p>
+          </div>
+        </div>
+
+        <hr class="divider">
+        <h2 class="section-title">Alamat lengkap</h2>
+        <div class="address-grid">
+          <div class="field">
+            <label for="village">Desa / Kelurahan <span class="required">*</span></label>
+            <input id="village" name="desa" type="text" placeholder="Nama desa atau kelurahan" autocomplete="address-level4" required>
+          </div>
+          <div class="field">
+            <label for="neighborhood">RT / RW <span class="required">*</span></label>
+            <input id="neighborhood" name="rt_rw" type="text" placeholder="Contoh: 001 / 002" required>
+          </div>
+          <div class="field">
+            <label for="district">Kecamatan <span class="required">*</span></label>
+            <input id="district" name="kecamatan" type="text" placeholder="Nama kecamatan" autocomplete="address-level3" required>
+          </div>
+          <div class="field">
+            <label for="city">Kabupaten / Kota <span class="required">*</span></label>
+            <input id="city" name="kabupaten_kota" type="text" placeholder="Nama kabupaten atau kota" autocomplete="address-level2" required>
+          </div>
+        </div>
+
+        <hr class="divider">
+        <h2 class="section-title">Informasi kunjungan</h2>
+        <div class="form-grid">
+          <fieldset class="field full" style="padding:0;border:0;margin:0">
+            <legend class="section-title" style="margin-bottom:12px">Sistem pembiayaan <span class="required">*</span></legend>
+            <div class="choice-grid">
+              <div class="choice-option">
+                <input id="payment-bpjs" name="pembiayaan" type="radio" value="BPJS Kesehatan" required>
+                <label for="payment-bpjs">BPJS Kesehatan</label>
+              </div>
+              <div class="choice-option">
+                <input id="payment-general" name="pembiayaan" type="radio" value="Umum">
+                <label for="payment-general">Umum</label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="field full" style="padding:0;border:0;margin:0">
+            <legend class="section-title" style="margin-bottom:12px">Poli tujuan <span class="required">*</span></legend>
+            <div class="choice-grid">
+              <div class="choice-option">
+                <input id="clinic-kia" name="poli" type="radio" value="KIA" required>
+                <label for="clinic-kia">KIA</label>
+              </div>
+              <div class="choice-option">
+                <input id="clinic-general" name="poli" type="radio" value="Umum">
+                <label for="clinic-general">Umum</label>
+              </div>
+              <div class="choice-option">
+                <input id="clinic-dental" name="poli" type="radio" value="Gigi &amp; Mulut">
+                <label for="clinic-dental">Gigi &amp; Mulut</label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        <div class="actions">
+          <p class="privacy-note">Data pada formulir ini hanya contoh tampilan dan belum dikirim atau disimpan. Hubungkan formulir ke sistem klinik sebelum digunakan untuk pendaftaran nyata.</p>
+          <button type="submit">Periksa data pendaftaran <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+    <footer>© <span id="current-year"></span> Klinik Medika · Sehat dimulai dari kepedulian</footer>
+  </main>
+
+  <script>
+    const birthDateInput = document.getElementById("birth-date");
+    const ageInput = document.getElementById("age");
+    const form = document.getElementById("registration-form");
+    const message = document.getElementById("form-message");
+
+    function localDateString(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function calculateAge(value) {
+      if (!value) return "";
+      const [year, month, day] = value.split("-").map(Number);
+      const today = new Date();
+      let age = today.getFullYear() - year;
+      const birthdayHasNotOccurred =
+        today.getMonth() + 1 < month ||
+        (today.getMonth() + 1 === month && today.getDate() < day);
+      if (birthdayHasNotOccurred) age -= 1;
+      if (age < 0) return "";
+      return `${age} tahun`;
+    }
+
+    birthDateInput.max = localDateString(new Date());
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    birthDateInput.addEventListener("input", () => {
+      ageInput.value = calculateAge(birthDateInput.value);
+      birthDateInput.setCustomValidity(
+        birthDateInput.value && birthDateInput.value > birthDateInput.max
+          ? "Tanggal lahir tidak boleh di masa depan."
+          : ""
+      );
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      message.classList.remove("error");
+      message.textContent = "Data pendaftaran sudah lengkap dan valid. Formulir ini belum mengirim data ke sistem klinik.";
+      message.classList.add("visible");
+      message.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
